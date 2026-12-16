@@ -1,230 +1,146 @@
-# Self-Supervised Temporal-Discriminative Representation Learning
+# Official PyTorch Implementation of VideoMAE (NeurIPS 2022 Spotlight).
 
-The source code for our paper 
+![VideoMAE Framework](figs/videomae.jpg)
 
-"Self-Supervised Temporal-Discriminative Representation
-Learning for Video Action Recognition" [paper](https://arxiv.org/abs/2008.02129)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)<br>
+[![Hugging Face Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue)](https://huggingface.co/models?other=videomae)[![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/sayakpaul/video-classification-ucf101-subset)[![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/video_classification.ipynb)<br>
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/videomae-masked-autoencoders-are-data-1/action-recognition-in-videos-on-something)](https://paperswithcode.com/sota/action-recognition-in-videos-on-something?p=videomae-masked-autoencoders-are-data-1)<br>
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/videomae-masked-autoencoders-are-data-1/action-classification-on-kinetics-400)](https://paperswithcode.com/sota/action-classification-on-kinetics-400?p=videomae-masked-autoencoders-are-data-1)<br>[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/videomae-masked-autoencoders-are-data-1/action-recognition-on-ava-v2-2)](https://paperswithcode.com/sota/action-recognition-on-ava-v2-2?p=videomae-masked-autoencoders-are-data-1)<br>
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/videomae-masked-autoencoders-are-data-1/self-supervised-action-recognition-on-ucf101)](https://paperswithcode.com/sota/self-supervised-action-recognition-on-ucf101?p=videomae-masked-autoencoders-are-data-1)<br>
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/videomae-masked-autoencoders-are-data-1/self-supervised-action-recognition-on-hmdb51)](https://paperswithcode.com/sota/self-supervised-action-recognition-on-hmdb51?p=videomae-masked-autoencoders-are-data-1)
 
-## Overview
+> [**VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training**](https://arxiv.org/abs/2203.12602)<br>
+> [Zhan Tong](https://github.com/yztongzhan), [Yibing Song](https://ybsong00.github.io/), [Jue Wang](https://juewang725.github.io/), [Limin Wang](http://wanglimin.github.io/)<br>Nanjing University, Tencent AI Lab
 
-**Without one label available, our method learn to focus on motion region powerful!**
+## 📰 News
+**[2023.4.18]** 🎈Everyone can download **Kinetics-400**, which is used in VideoMAE, from [this link](https://opendatalab.com/Kinetics-400).<br>
+**[2023.4.18]** Code and pre-trained models of [VideoMAE V2](https://arxiv.org/abs/2303.16727) have been released! Check and enjoy this [repo](https://github.com/OpenGVLab/VideoMAEv2)!<br>
+**[2023.4.17]** We propose **[EVAD](https://arxiv.org/abs/2304.08451)**, an **end-to-end Video Action Detection** framework.<br>
+**[2023.2.28]** Our [VideoMAE V2](https://arxiv.org/abs/2303.16727) is accepted by **CVPR 2023**! 🎉<br>
+**[2023.1.16]** Code and pre-trained models for **Action Detection** in VideoMAE are [available](https://github.com/MCG-NJU/VideoMAE-Action-Detection)! <br>
+**[2022.12.27]** 🎈Everyone can download extracted **VideoMAE** features of **THUMOS**, **ActivityNet**, **HACS** and **FineAction** from [InternVideo](https://github.com/OpenGVLab/InternVideo/tree/main/Downstream/Temporal-Action-Localization#to-reproduce-our-results-of-internvideo).<br>
+**[2022.11.20]** 👀 VideoMAE is integrated into [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/sayakpaul/video-classification-ucf101-subset) and [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/video_classification.ipynb), supported by [@Sayak Paul](https://github.com/sayakpaul).<br>
+**[2022.10.25]** 👀 VideoMAE is integrated into [MMAction2](https://github.com/open-mmlab/mmaction2/tree/dev-1.x/configs/recognition/videomae), the results  on Kinetics-400 can be reproduced successfully. <br>
+**[2022.10.20]** The pre-trained models and scripts of **ViT-S** and **ViT-H** are available! <br>
+**[2022.10.19]** The pre-trained models and scripts on **UCF101** are [available](MODEL_ZOO.md#UCF101)! <br>
+**[2022.9.15]** VideoMAE is accepted by **NeurIPS 2022** as a **spotlight** presentation! 🎉 <br>
+**[2022.8.8]** 👀 VideoMAE is integrated into **official** [🤗HuggingFace Transformers](https://huggingface.co/docs/transformers/main/en/model_doc/videomae) now! [![Hugging Face Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue)](https://huggingface.co/models?other=videomae)<br>
+**[2022.7.7]**  We have updated new results on downstream AVA 2.2 benchmark. Please refer to our [paper](https://arxiv.org/abs/2203.12602) for details. <br>
+**[2022.4.24]**  Code and pre-trained models are available now! <br>
+**[2022.3.24]** ~~Code and pre-trained models will be released here.~~ Welcome to **watch** this repository for the latest updates.
 
-![example](https://github.com/FingerRec/Self-Supervised-Temporal-Discriminative-Representation-Learning-for-Video-Action-Recognition/raw/master/resources/example.gif)
+## ✨ Highlights
 
-> Our self-supervised VTDL signifcantly outperforms existing
-self-supervised learning method in video action recognition, even achieve better result than fully-supervised methods on UCF101 and HMDB51
-when a small-scale video dataset (with only thousands of videos) is
-used for pre-training!
+### 🔥 Masked Video Modeling for Video Pre-Training
 
-![sample_acc.png](https://i.loli.net/2020/07/04/WENzTnSv8f6cLyR.png)
+VideoMAE performs the task of masked video modeling for video pre-training. We propose the **extremely high** masking ratio (90%-95%) and **tube masking** strategy to create a challenging task for self-supervised video pre-training.
 
-### Requirements
-- Python3
-- pytorch1.1+
-- PIL
+### ⚡️ A Simple, Efficient and Strong Baseline in SSVP
 
-## Structure
-- datasets
-    - list
-        - hmdb51: the train/val lists of HMDB51
-        - ucf101: the train/val lists of UCF101
-        - kinetics-400: the train/val lists of kinetics-400
-- experiments
-    - logs: experiments record in detials
-    - TemporalDis
-        - hmdb51
-        - ucf101
-        - kinetics
-    - gradientes: 
-    - visualization
-- src
-    - data: load data
-    - loss: the loss evluate in this paper
-    - model: network architectures
-    - scripts: train/eval scripts
-    - TC: detail implementation of Spatio-temporal consistency
-    - utils
-    - feature_extract.py
-    - main.py
-    - trainer.py
-    - option.py
-## Dataset
+VideoMAE uses the simple masked autoencoder and **plain ViT** backbone to perform video self-supervised learning. Due to the extremely high masking ratio, the pre-training time of VideoMAE is **much shorter** than contrastive learning methods (**3.2x** speedup). VideoMAE can serve as **a simple but strong baseline** for future research in self-supervised video pre-training.
 
-Look [dataset.md](https://github.com/FingerRec/Self-Supervised-Temporal-Discriminative-Representation-Learning-for-Video-Action-Recognition/blob/master/dataset.md). Prepare dataset in txt file, and each row of txt is as below:
-The split of hmdb51/ucf101/kinetics-400 can be download from 
-[google driver](https://drive.google.com/drive/folders/1gOOOlBJtH1p2weC-k7TD3HcC2HSHBryw?usp=sharing).
+### 😮 High performance, but NO extra data required
 
-Each item include
-> video_path class frames_num
+VideoMAE works well for video datasets of different scales and can achieve **87.4%** on Kinects-400, **75.4%** on Something-Something V2, **91.3%** on UCF101, and **62.6%** on HMDB51. To our best knowledge, VideoMAE is the **first** to achieve the state-of-the-art performance on these four popular benchmarks with the **vanilla ViT** backbones while **doesn't need** any extra data or pre-trained models.
 
-## VTDL
-### Network Architecture
-The network is in the folder **src/model/[backbone].py**
+## 🚀 Main Results
 
-|  Method   | #logits_channel  |
-|  ----  | ----  | 
-| C3D  | 512 |
-| R2P1D  | 2048 |
-| I3D | 1024 |
-| R3D  | 2048 |
+### ✨ Something-Something V2
 
+|  Method  | Extra Data | Backbone | Resolution | #Frames x Clips x Crops | Top-1 | Top-5 |
+| :------: | :--------: | :------: | :--------: | :---------------------: | :---: | :---: |
+| VideoMAE |  ***no***  |  ViT-S   |  224x224   |         16x2x3          | 66.8  | 90.3  |
+| VideoMAE |  ***no***  |  ViT-B   |  224x224   |         16x2x3          | 70.8  | 92.4  |
+| VideoMAE |  ***no***  |  ViT-L   |  224x224   |         16x2x3          | 74.3  | 94.6  |
+| VideoMAE |  ***no***  |  ViT-L   |  224x224   |         32x1x3          | 75.4  | 95.2  |
 
-### Step1: self-supervised learning
-#### HMDB51
-```bash
-bash scripts/TemporalDisc/hmdb51.sh
-```
-#### UCF101
-```bash
-bash scripts/TemporalDisc/ucf101.sh
-```
-#### Kinetics-400
-```bash
-bash scripts/TemporalDisc/kinetics.sh
-```
+### ✨ Kinetics-400
 
-**Notice: More Training Options and ablation study Can be find in scripts**
+|  Method  | Extra Data | Backbone | Resolution | #Frames x Clips x Crops | Top-1 | Top-5 |
+| :------: | :--------: | :------: | :--------: | :---------------------: | :---: | :---: |
+| VideoMAE |  ***no***  |  ViT-S   |  224x224   |         16x5x3          | 79.0  | 93.8  |
+| VideoMAE |  ***no***  |  ViT-B   |  224x224   |         16x5x3          | 81.5  | 95.1  |
+| VideoMAE |  ***no***  |  ViT-L   |  224x224   |         16x5x3          | 85.2  | 96.8  |
+| VideoMAE |  ***no***  |  ViT-H   |  224x224   |         16x5x3          | 86.6  | 97.1  |
+| VideoMAE |  ***no***  |  ViT-L   |  320x320   |         32x4x3          | 86.1  | 97.3  |
+| VideoMAE |  ***no***  |  ViT-H   |  320x320   |         32x4x3          | 87.4  | 97.6  |
 
-### Step2: Transfer to action recognition
-#### HMDB51
-```bash
-#!/usr/bin/env bash
-python main.py \
---method ft \
---train_list ../datasets/lists/hmdb51/hmdb51_rgb_train_split_1.txt \
---val_list ../datasets/lists/hmdb51/hmdb51_rgb_val_split_1.txt \
---dataset hmdb51 \
---arch i3d \
---mode rgb \
---lr 0.001 \
---lr_steps 10 20 25 30 35 40 \
---epochs 45 \
---batch_size 4 \
---data_length 64 \
---workers 8 \
---dropout 0.5 \
---gpus 2 \
---logs_path ../experiments/logs/hmdb51_i3d_ft \
---print-freq 100 \
---weights ../experiments/TemporalDis/hmdb51/models/04-16-2328_aug_CJ/ckpt_epoch_48.pth
-```
-#### UCF101
-```bash
-#!/usr/bin/env bash
-python main.py \
---method ft \
---train_list ../datasets/lists/ucf101/ucf101_rgb_train_split_1.txt \
---val_list ../datasets/lists/ucf101/ucf101_rgb_val_split_1.txt \
---dataset ucf101 \
---arch i3d \
---mode rgb \
---lr 0.0005 \
---lr_steps 10 20 25 30 35 40 \
---epochs 45 \
---batch_size 4 \
---data_length 64 \
---workers 8 \
---dropout 0.5 \
---gpus 2 \
---logs_path ../experiments/logs/ucf101_i3d_ft \
---print-freq 100 \
---weights ../experiments/TemporalDis/ucf101/models/04-18-2208_aug_CJ/ckpt_epoch_45.pth
-```
-**Notice: More Training Options and ablation study Can be find in scripts**
+### ✨ AVA 2.2
 
-## Results
-### Step2:Transfer
+Please check the code and checkpoints in [VideoMAE-Action-Detection](https://github.com/MCG-NJU/VideoMAE-Action-Detection).
+|  Method  |  Extra Data  | Extra Label | Backbone | #Frame x Sample Rate | mAP  |
+| :------: | :----------: | :---------: | :------: | :------------------: | :--: |
+| VideoMAE | Kinetics-400 |   &cross;   |  ViT-S   |         16x4         | 22.5 |
+| VideoMAE | Kinetics-400 |   &check;   |  ViT-S   |         16x4         | 28.4 |
+| VideoMAE | Kinetics-400 |   &cross;   |  ViT-B   |         16x4         | 26.7 |
+| VideoMAE | Kinetics-400 |   &check;   |  ViT-B   |         16x4         | 31.8 |
+| VideoMAE | Kinetics-400 |   &cross;   |  ViT-L   |         16x4         | 34.3 |
+| VideoMAE | Kinetics-400 |   &check;   |  ViT-L   |         16x4         | 37.0 |
+| VideoMAE | Kinetics-400 |   &cross;   |  ViT-H   |         16x4         | 36.5 |
+| VideoMAE | Kinetics-400 |   &check;   |  ViT-H   |         16x4         | 39.5 |
+| VideoMAE | Kinetics-700 |   &cross;   |  ViT-L   |         16x4         | 36.1 |
+| VideoMAE | Kinetics-700 |   &check;   |  ViT-L   |         16x4         | 39.3 |
 
-With same experiment setting, the result is reported below:
+### ✨ UCF101 & HMDB51
 
-|  Method   | UCF101  | HMDB51 |
-|  ----  | ----  | ---- |
-| Baseline  | 60.3 | 22.6| 
-| + BA |63.3 | 26.2|
-| + Temporal Discriminative  | 72.7 | 41.2| 
-| + TCA | 82.3 |52.9|
+|  Method  |  Extra Data  | Backbone | UCF101 | HMDB51 |
+| :------: | :----------: | :------: | :----: | :----: |
+| VideoMAE |   ***no***   |  ViT-B   |  91.3  |  62.6  |
+| VideoMAE | Kinetics-400 |  ViT-B   |  96.1  |  73.3  |
 
-#### trained models/logs/performance
+## 🔨 Installation
 
-We provided trained models/logs/performance in google driver.
-##### Baseline + BA
+Please follow the instructions in [INSTALL.md](INSTALL.md).
 
-![BA_fine_tune_performance.png](https://i.loli.net/2020/07/04/V1YzdPhxjJARnKS.png)
+## ➡️ Data Preparation
 
-[performance](https://drive.google.com/file/d/13O7JpIGYxspgOsJTCKLh37ZeKR2slPgz/view?usp=sharing);
+Please follow the instructions in [DATASET.md](DATASET.md) for data preparation.
 
-[trained_model](https://drive.google.com/file/d/10J5fKKkDF58njdsLGXkknk0RWkaINJ31/view?usp=sharing); 
+## 🔄 Pre-training
 
-[logs](https://drive.google.com/file/d/1K1_U692NZq5F53DDPDkpw7JFiEqIqole/view?usp=sharing)
+The pre-training instruction is in [PRETRAIN.md](PRETRAIN.md).
 
-##### Baseline + BA + Temporal Discriminative
+## ⤴️ Fine-tuning with pre-trained models
 
-![wo_TCA_fine_tune_performance.png](https://i.loli.net/2020/07/04/ZYkEIRcMqxzD6AX.png)
+The fine-tuning instruction is in [FINETUNE.md](FINETUNE.md).
 
-[performance](https://drive.google.com/file/d/1ZHUhFsHoyyIWTnoDB1XEG2WBJLgxTtA9/view?usp=sharing);
+## 📍Model Zoo
 
-[trained_model](https://drive.google.com/file/d/1HJQwzRwNs5nOseAnPW87iDpUMXOs78a8/view?usp=sharing);
+We provide pre-trained and fine-tuned models in [MODEL_ZOO.md](MODEL_ZOO.md).
 
-[logs](https://drive.google.com/file/d/1Q-tq9bf-J8caHxJJDMlXo4KX5cNJ_75w/view?usp=sharing)
+## 👀 Visualization
 
-##### Baseline + BA + Temporal Discriminative + TCA
+We provide the script for visualization in [`vis.sh`](vis.sh).  Colab notebook for better visualization is coming soon.
 
-**(a). Pretrain**
+## ☎️ Contact 
 
-Loss curve:
+Zhan Tong: tongzhan@smail.nju.edu.cn
 
-![loss.png](https://i.loli.net/2020/09/18/4dMhnxJtjupE1QH.png)
+## 👍 Acknowledgements
 
-Ins Prob:
+Thanks to [Ziteng Gao](https://sebgao.github.io/), Lei Chen, [Chongjian Ge](https://chongjiange.github.io/), and [Zhiyu Zhao](https://github.com/JerryFlymi) for their kind support.<br>
+This project is built upon [MAE-pytorch](https://github.com/pengzhiliang/MAE-pytorch) and [BEiT](https://github.com/microsoft/unilm/tree/master/beit). Thanks to the contributors of these great codebases.
 
-![prob.png](https://i.loli.net/2020/09/18/4QIj5PZR1pi3rXn.png)
+## 🔒 License
 
-[pretrained_weight](https://drive.google.com/file/d/1g1reGkcD2xwztzwfGRPLzz0JMOP3yo7a/view?usp=sharing)
+The majority of this project is released under the CC-BY-NC 4.0 license as found in the [LICENSE](https://github.com/MCG-NJU/VideoMAE/blob/main/LICENSE) file. Portions of the project are available under separate license terms: [SlowFast](https://github.com/facebookresearch/SlowFast) and [pytorch-image-models](https://github.com/rwightman/pytorch-image-models) are licensed under the Apache 2.0 license. [BEiT](https://github.com/microsoft/unilm/tree/master/beit) is licensed under the MIT license.
 
-This pretrained model can achieve 52.7% on HMDB51.
+## ✏️ Citation
 
-**(b). Finetune**
-
-
-![VTDL_fine_tune_performance.png](https://i.loli.net/2020/07/04/14TlPxKcvOyLguM.png)
-
-[performance](https://drive.google.com/file/d/16GL88PLLOpLoO_yWjK2XcYPKKnqRBtcr/view?usp=sharing);
-
-[trained_model](https://drive.google.com/file/d/1TdxIBrdLcgKabL5A_FusomWLe4oXDcDK/view?usp=sharing);
-
-[logs](https://drive.google.com/file/d/13vfdQusv2Gd42nYXe4p1nWEByIJ9cLoz/view?usp=sharing)
-
-
-The result is report with single video clip. In the test, we will average ten clips as final predictions. Will lead to around 2-3% improvement.
-```bash
-python test.py
-```
-
-
-## Feature Extractor
-As STCR can be easily extend to other video representation task, we offer the scripts to perform feature extract.
-```bash
-python feature_extractor.py
-```
-
-
-The feature will be saved as a single numpy file in the format [video_nums,features_dim]
-
-
-## Citation
-
-Please cite our paper if you find this code useful for your research.
+If you think this project is helpful, please feel free to leave a star⭐️ and cite our paper:
 
 ```
-@Article{wang2020self,
-  author  = {Jinpeng Wang and Yiqi Lin and Andy J. Ma and Pong C. Yuen},
-  title   = {Self-supervised Temporal Discriminative Learning for Video Representation Learning},
-  journal = {arXiv preprint arXiv:2008.02129},
-  year    = {2020},
+@inproceedings{tong2022videomae,
+  title={Video{MAE}: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training},
+  author={Zhan Tong and Yibing Song and Jue Wang and Limin Wang},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2022}
+}
+
+@article{videomae,
+  title={VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training},
+  author={Tong, Zhan and Song, Yibing and Wang, Jue and Wang, Limin},
+  journal={arXiv preprint arXiv:2203.12602},
+  year={2022}
 }
 ```
-
-
-## Others
-
-The project is partly based on [Unsupervised Embedding Learning](https://github.com/mangye16/Unsupervised_Embedding_Learning) and [MOCO](https://github.com/facebookresearch/moco).
