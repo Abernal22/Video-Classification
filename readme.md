@@ -1,4 +1,4 @@
-# Official PyTorch Implementation of VideoMAE (NeurIPS 2022 Spotlight).
+# Official PyTorch Implementation of VideoMAE
 
 ![VideoMAE Framework](figs/videomae.jpg)
 
